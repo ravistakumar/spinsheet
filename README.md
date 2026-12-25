@@ -2,6 +2,8 @@
 
 **Ask any AI for a paper wheel you turn to get an answer.**
 
+**[Open spinsheet](https://ravistakumar.github.io/spinsheet/)** on your phone or computer. Nothing to install, no account.
+
 ![A paper wheel called Sorry I'm late. It spins, stops at Dinner, and an excuse appears in its two windows. Then the cover opens and shows the disc with all the excuses](docs/demo.gif)
 
 It is two paper discs on a pin. Turn the lower one until your choice is at the arrow, and the right answers appear in the windows. Your AI writes the answers. spinsheet decides where every word and window goes, and checks every position of the wheel before you print it.
@@ -10,10 +12,12 @@ Whose turn it is to do the dishes. What to cook when all you have is one carrot.
 
 ## Make one
 
-1. Open [`spinsheet.html`](spinsheet.html) here on GitHub, press the download button at the top right of the file, and open the saved file in your browser. It is the whole app, and it works offline.
+1. [Open spinsheet](https://ravistakumar.github.io/spinsheet/).
 2. Say what the wheel should answer and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
 3. Paste the answer back and give the wheel a spin.
 4. Print the two sheets, cut out the discs and the striped windows, and pin them together.
+
+The whole app is one file, so you can also keep it: open [`spinsheet.html`](spinsheet.html) here on GitHub, press the download button, and open the saved file. It works offline.
 
 spinsheet itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
