@@ -128,3 +128,7 @@ test("the sheets are true to size and fit on A4 and Letter", () => {
     }
   }
 });
+test("windows stay clear of the words above them, so an everyday wheel works", () => {
+  const rows = [["eggs", "Omelette", "Toast"], ["cheese", "Grilled cheese", "Pickles"], ["milk", "Pancakes", "Honey"], ["carrots", "Soup", "Bread"], ["rice", "Fried rice", "Fried egg"], ["pasta", "Pasta bake", "Garlic bread"], ["spinach", "Spinach pie", "Feta"], ["yogurt", "Flatbread", "Mint dip"]].map(([choice, ...answers]) => ({ choice, answers }));
+  for (const choose of ["I have", "I only have"]) assert.deepEqual(make(parseRecipe({ name: "What's in the Fridge", choose, windows: ["Cook", "Serve with"], rows, art: ["pot"] })).problems, []);
+});

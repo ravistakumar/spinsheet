@@ -64,13 +64,14 @@ function titleSpot(options, feet, top) {
 }
 
 // Tries one letter size. Returns the nicest arrangement, or null. The work is counted, not timed, so a slow computer finds the same wheel as a fast one.
-function arrange(cols, H, spin, title, top, purse) {
+function arrange(cols, H, spin, title, top, purse, caption) {
+  const free = (p) => fits(p, spin) && apart(p.foot, caption) >= 1.5; // a window may not reach into the words above it
   const singles = cols.map((c) => { const l = []; c.options.forEach((o) => { const min = Math.min(o.w, o.h) * H; if (min > 60) return;
-    for (let y = -58; y <= 66; y += 2) { const p = place(c, o, H, 0, y); if (fits(p, spin)) l.push({ ps: [p], cost: y > 0 ? Math.abs(y - 34) * 0.05 : 5 + Math.abs(y) * 0.05 }); }
-    for (let x = 16; x <= 64; x += 2) for (let y = -36; y <= 48; y += 4) for (const s of [1, -1]) { const p = place(c, o, H, s * x, y); if (fits(p, spin)) l.push({ ps: [p], cost: 7 + Math.abs(y) * 0.05 }); } }); return l.sort((a, b) => a.cost - b.cost); });
+    for (let y = -58; y <= 66; y += 2) { const p = place(c, o, H, 0, y); if (free(p)) l.push({ ps: [p], cost: y > 0 ? Math.abs(y - 34) * 0.05 : 5 + Math.abs(y) * 0.05 }); }
+    for (let x = 16; x <= 64; x += 2) for (let y = -36; y <= 48; y += 4) for (const s of [1, -1]) { const p = place(c, o, H, s * x, y); if (free(p)) l.push({ ps: [p], cost: 7 + Math.abs(y) * 0.05 }); } }); return l.sort((a, b) => a.cost - b.cost); });
   const pairs = new Map(), pair = (i, j) => { const key = i * 9 + j; if (pairs.has(key)) return pairs.get(key); const l = [], done = [];
     for (const a of cols[i].options) for (const b of cols[j].options) { const w = Math.max(a.w, b.w), h = Math.max(a.h, b.h); if (done.some((d) => d.w <= w + 0.01 && d.h <= h + 0.01)) continue; done.push({ w, h, a, b }); }
-    for (const { w, h, a, b } of done) for (let x = 14; x <= 64; x += 2) for (let y = -45; y <= 54; y += 3) { const p = place(cols[i], { ...a, w, h }, H, -x, y); if (!fits(p, spin)) continue; const q = place(cols[j], { ...b, w, h }, H, x, y); if (fits(q, spin) && agree(p, q, spin)) l.push({ ps: [p, q], cost: Math.abs(y - 8) * 0.04 }); }
+    for (const { w, h, a, b } of done) for (let x = 14; x <= 64; x += 2) for (let y = -45; y <= 54; y += 3) { const p = place(cols[i], { ...a, w, h }, H, -x, y); if (!free(p)) continue; const q = place(cols[j], { ...b, w, h }, H, x, y); if (free(q) && agree(p, q, spin)) l.push({ ps: [p, q], cost: Math.abs(y - 8) * 0.04 }); }
     l.sort((p, q) => p.cost - q.cost); pairs.set(key, l); return l; };
   const groups = groupings(cols.length); let best = null;
   for (const g of groups) {
@@ -125,10 +126,10 @@ export function layout(recipe, { quick = false, plan = null } = {}) { return rec
 function answering(recipe, quick, plan) {
   const n = recipe.rows.length, spin = spins(n), rim = ringText(recipe.rows.map((r) => r.choice), n, R.front + SLOP.cut + SLOP.pin + 0.6, R.back - SLOP.cut - 1.2, 5.4);
   if (!rim) return { problem: "rim" };
-  const caption = CAPTION(recipe.choose), top = -(R.front - 9 - caption.h * caption.H - 2), cols = columns(recipe), title = titles(recipe);
+  const caption = CAPTION(recipe.choose), above = rect(0, -(R.front - 9.2) + (caption.h * caption.H) / 2, caption.w * caption.H, caption.h * caption.H), top = -(R.front - 9 - caption.h * caption.H - 2), cols = columns(recipe), title = titles(recipe);
   // Answers never overlap on the hidden disc, so together they can't cover more than the disc. This rules out hopeless sizes without a search.
   const cover = n * cols.reduce((sum, c) => sum + Math.min(...c.options.map((o) => o.w * o.h)), 0);
-  const attempt = (H, purse) => (cover * H * H > Math.PI * (R.front - EDGE) ** 2 ? null : arrange(cols, H, spin, title, top, purse));
+  const attempt = (H, purse) => (cover * H * H > Math.PI * (R.front - EDGE) ** 2 ? null : arrange(cols, H, spin, title, top, purse, above));
   if (quick) return attempt(SMALL, 60000) ? { ok: true } : { problem: "windows" };
   let at, sizes, t;
   if (plan) {
