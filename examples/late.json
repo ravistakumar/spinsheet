@@ -1,0 +1,20 @@
+{
+  "name": "Sorry I'm late",
+  "line": "A good excuse for every occasion.",
+  "choose": "I'm late for",
+  "windows": ["Blame", "It"],
+  "pattern": "rays",
+  "art": ["clock"],
+  "colors": { "cover": "#e8412b", "rim": "#ffd9a0", "tint": "#8fd3c7" },
+  "rows": [
+    { "choice": "School", "answers": [{ "symbol": "goose", "text": "a goose" }, "ate my shoelaces"] },
+    { "choice": "Work", "answers": [{ "symbol": "ghost", "text": "a ghost" }, "wanted to talk"] },
+    { "choice": "Dinner", "answers": [{ "symbol": "dog", "text": "the dog" }, "drove us home"] },
+    { "choice": "A date", "answers": [{ "symbol": "cat", "text": "the cat" }, "sat on my shirt"] },
+    { "choice": "The gym", "answers": [{ "symbol": "bed", "text": "my bed" }, "would not let go"] },
+    { "choice": "The dentist", "answers": [{ "symbol": "dragon", "text": "a dragon" }, "was next in line"] },
+    { "choice": "A wedding", "answers": [{ "symbol": "cake", "text": "the cake" }, "had cold feet"] },
+    { "choice": "Choir", "answers": [{ "symbol": "bird", "text": "a bird" }, "sang it better"] },
+    { "choice": "The bus", "answers": [{ "symbol": "snail", "text": "a snail" }, "overtook me twice"] }
+  ]
+}

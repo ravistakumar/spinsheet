@@ -1,0 +1,21 @@
+{
+  "name": "Which spice?",
+  "line": "For people who own ten jars and use two.",
+  "choose": "I have some",
+  "windows": ["Tastes", "Put it on", "Best friend"],
+  "pattern": "petals",
+  "art": ["pot"],
+  "colors": { "cover": "#8c2f39", "rim": "#f6c177", "tint": "#f2a65a" },
+  "rows": [
+    { "choice": "Cumin", "answers": ["earthy", "carrots", "coriander"] },
+    { "choice": "Paprika", "answers": ["sweet, red", "potatoes", "garlic"] },
+    { "choice": "Cinnamon", "answers": ["sweet, woody", "apples", "nutmeg"] },
+    { "choice": "Turmeric", "answers": ["earthy", "rice", "ginger"] },
+    { "choice": "Nutmeg", "answers": ["nutty", "mash", "cinnamon"] },
+    { "choice": "Oregano", "answers": ["sharp", "pizza", "tomato"] },
+    { "choice": "Ginger", "answers": ["hot, lemony", "noodles", "soy sauce"] },
+    { "choice": "Thyme", "answers": ["woody", "mushrooms", "lemon"] },
+    { "choice": "Cardamom", "answers": ["flowery", "buns", "coffee"] },
+    { "choice": "Chili", "answers": ["hot, hot, hot", "nearly all", "lime"] }
+  ]
+}

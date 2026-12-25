@@ -1,0 +1,20 @@
+{
+  "name": "I'm bored!",
+  "line": "Spin it before you ask a grown-up.",
+  "choose": "Right now I feel",
+  "windows": ["Do this", "You need", "Minutes"],
+  "pattern": "dots",
+  "art": ["rocket", "balloon"],
+  "colors": { "cover": "#ffcb2e", "rim": "#ff8fab", "tint": "#7bdff2" },
+  "rows": [
+    { "choice": "Loud", "answers": ["Start a band", { "symbol": "pot", "text": "pots" }, 15] },
+    { "choice": "Sleepy", "answers": ["Build a nest and hatch", { "symbol": "bed", "text": "pillows" }, 30] },
+    { "choice": "Sneaky", "answers": ["Hide six drawings", { "symbol": "pencil", "text": "a pencil" }, 20] },
+    { "choice": "Silly", "answers": ["Run a hotel for socks", { "symbol": "sock", "text": "socks" }, 25] },
+    { "choice": "Clever", "answers": ["Invent a holiday", { "symbol": "book", "text": "paper" }, 20] },
+    { "choice": "Wild", "answers": ["Hop round the house", { "symbol": "house", "text": "a house" }, 5] },
+    { "choice": "Kind", "answers": ["Post a secret note", { "symbol": "heart", "text": "a friend" }, 10] },
+    { "choice": "Hungry", "answers": ["Open a café for toys", { "symbol": "cup", "text": "cups" }, 40] },
+    { "choice": "Grumpy", "answers": ["Draw your grump", { "symbol": "dragon", "text": "crayons" }, 15] }
+  ]
+}

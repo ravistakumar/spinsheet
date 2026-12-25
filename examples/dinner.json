@@ -1,0 +1,19 @@
+{
+  "name": "What's for dinner?",
+  "line": "Turn to the excuse in your kitchen.",
+  "choose": "All I have is",
+  "windows": ["Make", "Call it", "Eat it"],
+  "pattern": "rays",
+  "art": ["pizza"],
+  "colors": { "cover": "#2a7f62", "rim": "#ffd6c9", "tint": "#ff9f80" },
+  "rows": [
+    { "choice": "Eggs", "answers": [{ "symbol": "pot", "text": "Omelette" }, "Le fold", "with a tiny fork"] },
+    { "choice": "Pasta", "answers": [{ "symbol": "bowl", "text": "Butter pasta" }, "Pasta simplissima", "from the pot"] },
+    { "choice": "Bread", "answers": [{ "symbol": "bread", "text": "Toast" }, "Bruschetta", "over the sink"] },
+    { "choice": "Rice", "answers": [{ "symbol": "bowl", "text": "Fried rice" }, "Yesterday, improved", "with a big spoon"] },
+    { "choice": "Potatoes", "answers": [{ "symbol": "flame", "text": "Baked potato" }, "Earth apple", "wearing gloves"] },
+    { "choice": "Leftovers", "answers": [{ "symbol": "pizza", "text": "Mystery pizza" }, "The remix", "with confidence"] },
+    { "choice": "One carrot", "answers": [{ "symbol": "carrot", "text": "Carrot sticks" }, "Tasting menu", "very slowly"] },
+    { "choice": "Nothing", "answers": [{ "symbol": "phone", "text": "A phone call" }, "Delivery", "on the sofa"] }
+  ]
+}

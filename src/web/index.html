@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>spinsheet: paper wheels you turn to get an answer</title>
+<meta name="description" content="Ask any AI for a paper wheel you turn to get an answer. Print it, cut it out, pin it. Free.">
+<meta property="og:title" content="Turn the wheel, get an answer">
+<meta property="og:description" content="Ask any AI for a paper wheel, then print it. Free, works with any chatbot.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ffd9a0' stroke='%231d1a16'/%3E%3Ccircle cx='16' cy='16' r='11.500' fill='%23e8412b'/%3E%3Crect x='10' y='18.500' width='12' height='5' rx='1' fill='%23fff'/%3E%3Cpath d='m16 5 3 4h-6z' fill='%231d1a16'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+  <header class="small"><span class="logo"></span><p>Ask any AI for a paper wheel you turn to get an answer.</p></header>
+  <nav id="shelf" aria-label="Example wheels"><h2>Try one</h2></nav>
+  <div id="table">
+    <div id="wheel" role="slider" tabindex="0" aria-label="Paper wheel" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1">
+      <div id="under"></div><canvas id="lower"></canvas><svg id="ghosts" viewBox="-93 -93 186 186" aria-hidden="true"></svg>
+      <div id="lid"><canvas id="cover"></canvas><canvas id="inside"></canvas><i id="pin"></i></div>
+    </div>
+  </div>
+  <p id="readout" aria-live="polite"></p>
+  <div id="controls"><button id="spin" class="main">Spin it</button><button id="open" aria-pressed="false">Look inside</button><button id="sound" aria-label="Turn the sound off"></button></div>
+</main>
+<aside id="panel">
+  <svg id="scissors" viewBox="0 0 48 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="8" cy="7" r="5"/><circle cx="8" cy="23" r="5"/><path d="M12 10 45 22M12 20 45 8"/></svg>
+  <div id="inner">
+  <header><h1><span class="logo"></span></h1><p>Ask any AI for a paper wheel you turn to get an answer. Then print it.</p></header>
+  <section>
+    <h2><b>1</b> What should it answer?</h2>
+    <div class="switch" role="radiogroup" aria-label="Start new or change this wheel">
+      <label><input type="radio" name="mode" value="new" checked><span>A new wheel</span></label>
+      <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
+    </div>
+    <textarea id="wish" rows="2" maxlength="600" aria-label="Your idea"></textarea>
+    <button id="copy" class="main">Copy it for my AI</button>
+    <p class="hint">Then paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> or any other chatbot.</p>
+  </section>
+  <section>
+    <h2><b>2</b> Bring back the answer</h2>
+    <textarea id="answer" rows="2" spellcheck="false" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea>
+    <div id="trouble" role="alert" hidden>
+      <h3></h3>
+      <ul></ul>
+      <button id="fix">Copy a fix request for my AI</button>
+    </div>
+  </section>
+  <section>
+    <h2><b>3</b> Print, cut and pin it</h2>
+    <button id="print" class="main">Print the two sheets</button>
+    <div class="row"><label class="tick"><input type="checkbox" id="save"> Save ink</label><button id="share">Copy the link</button></div>
+    <p id="facts" class="hint"></p>
+    <ul id="notes" class="hint"></ul>
+  </section>
+  </div>
+</aside>
+<div id="sheets"></div>
+<div id="toast" role="status"></div>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>

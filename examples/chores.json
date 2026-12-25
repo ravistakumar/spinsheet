@@ -1,0 +1,19 @@
+{
+  "name": "Who does it?",
+  "line": "The wheel has spoken. No refunds.",
+  "choose": "The job is",
+  "windows": ["Who", "Sing this", "Reward"],
+  "pattern": "halves",
+  "art": ["broom"],
+  "colors": { "cover": "#2f6b9a", "rim": "#bfe3f2", "tint": "#ffcf56" },
+  "rows": [
+    { "choice": "Dishes", "answers": ["Mum", "sea songs", { "symbol": "cup" }] },
+    { "choice": "Bins", "answers": ["Leo", "a sad opera", { "symbol": "pizza" }] },
+    { "choice": "Floors", "answers": ["Dad", "one long note", { "symbol": "bed" }] },
+    { "choice": "Laundry", "answers": ["Ines", "a love song to a sock", { "symbol": "icecream" }] },
+    { "choice": "Bathroom", "answers": ["Dad", "whale noises", { "symbol": "crown" }] },
+    { "choice": "Cooking", "answers": ["Ines", "the recipe, as rap", { "symbol": "star" }] },
+    { "choice": "Shopping", "answers": ["Leo", "hum near the melons", { "symbol": "cake" }] },
+    { "choice": "Dog walk", "answers": ["Mum", "whatever the dog likes", { "symbol": "dog" }] }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Which knot?",
+  "line": "For parcels, shoes and tents. Never trust this wheel with a person's weight.",
+  "choose": "I want to",
+  "windows": ["Tie a", "Good to know"],
+  "pattern": "rings",
+  "art": ["knot"],
+  "colors": { "cover": "#1f4e5f", "rim": "#f0e0c0", "tint": "#e9a03b" },
+  "rows": [
+    { "choice": "Tie a shoe", "answers": ["Bow", "Pull a tail and it opens"] },
+    { "choice": "Wrap a parcel", "answers": ["Reef knot", "Lies flat. Left over right, right over left"] },
+    { "choice": "Join two strings", "answers": ["Sheet bend", "Works when one is thicker"] },
+    { "choice": "Make a loop", "answers": ["Bowline", "Does not slide, easy to undo"] },
+    { "choice": "Hang on a post", "answers": ["Clove hitch", "Quick, but it can slip"] },
+    { "choice": "Tighten a tent line", "answers": ["Taut-line hitch", "Slides when loose, grips when tight"] },
+    { "choice": "Stop a thread", "answers": ["Figure eight", "Bigger than a simple knot"] },
+    { "choice": "Bundle sticks", "answers": ["Constrictor", "So tight you may have to cut it"] }
+  ]
+}

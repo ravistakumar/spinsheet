@@ -1,0 +1,85 @@
+# spinsheet
+
+**Ask any AI for a paper wheel you turn to get an answer.**
+
+![A paper wheel called Sorry I'm late. It spins, stops at Dinner, and an excuse appears in its two windows. Then the cover opens and shows the disc with all the excuses](docs/demo.gif)
+
+It is two paper discs on a pin. Turn the lower one until your choice is at the arrow, and the right answers appear in the windows. Your AI writes the answers. spinsheet decides where every word and window goes, and checks every position of the wheel before you print it.
+
+Whose turn it is to do the dishes. What to cook when all you have is one carrot. A secret code. An excuse for being late to the dentist.
+
+## Make one
+
+1. Open [`spinsheet.html`](spinsheet.html) here on GitHub, press the download button at the top right of the file, and open the saved file in your browser. It is the whole app, and it works offline.
+2. Say what the wheel should answer and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
+3. Paste the answer back and give the wheel a spin.
+4. Print the two sheets, cut out the discs and the striped windows, and pin them together.
+
+spinsheet itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
+
+![The spinsheet page: a large red paper wheel on the left, and three steps to make your own on the right](docs/page.png)
+
+## Putting it together
+
+- Print at 100%, not "fit to page". A line on each sheet should be 5 cm long. A4 and Letter both work.
+- Use thick paper, or glue the sheets onto an empty cereal box.
+- No split pin? Two buttons and a thread, or a bit of toothpick with glue on both ends, should do. Drawings on the second sheet show how.
+- **Save ink** prints black lines on white, so that you can color it in.
+
+## Let your AI agent do all of it
+
+You need [Node.js](https://nodejs.org) 20 or newer and a copy of this repository. There is nothing else to install.
+
+**Apps that support MCP** (Claude Desktop, Cursor and many others): add this to the app's MCP settings, with your own path.
+
+```json
+{
+  "mcpServers": {
+    "spinsheet": { "command": "node", "args": ["/path/to/spinsheet/bin/spinsheet.mjs", "mcp"] }
+  }
+}
+```
+
+Then say "make a paper wheel that decides who does which chore". The AI gets a picture of the finished wheel, so it can look at its own work and improve it. The page lands in a `spinsheet` folder in your home folder.
+
+**Coding agents** (Claude Code, Codex and others that read skills): point the agent at [`skills/spinsheet/SKILL.md`](skills/spinsheet/SKILL.md).
+
+**Scripts:**
+
+```bash
+node bin/spinsheet.mjs make examples/chores.json --picture
+```
+
+It writes the page and a picture, and exits with 0 when the wheel works and 1 when the recipe needs changes, and says which. `--json` prints the same as data.
+
+## What a recipe looks like
+
+The AI only writes a small table. This is a complete wheel:
+
+```json
+{
+  "name": "Rain or shine",
+  "choose": "Outside it is",
+  "windows": ["Wear", "Take"],
+  "art": ["rain", "sun"],
+  "rows": [
+    { "choice": "Raining", "answers": ["boots", { "symbol": "ball", "text": "a ball" }] },
+    { "choice": "Sunny", "answers": ["a hat", { "symbol": "icecream" }] },
+    { "choice": "Snowing", "answers": ["all of it", "a sledge"] },
+    { "choice": "Windy", "answers": ["a hood", { "symbol": "balloon", "text": "no balloon" }] }
+  ]
+}
+```
+
+There is room for 4 to 24 choices and up to 5 windows, but not for all of that at once. An answer can be words, a number, a color or one of the drawings that come with spinsheet. Wheels with two rings, such as a secret code or a time zone wheel, work too. The full format is in the [guide the AI reads](skills/spinsheet/SKILL.md), and there are eight wheels to start from in [`examples`](examples).
+
+## Good to know
+
+- **What does it check?** It takes the two printed discs, turns them to every position and reads what is in the windows. The right answer has to be there, whole and upright, with nothing of its neighbors. That must still be true when you turn it 2 degrees too far, pin it half a millimetre off the middle and cut 1 mm beside the line. Those three numbers are our estimate of normal handwork, not a measurement.
+- **What doesn't it check?** The facts. If your AI thinks paprika tastes of mint, the wheel will say so, neatly and in the right window. Read the table once before you rely on it, and don't use a wheel for medicine or anything else where a mistake can hurt someone.
+- **What if it doesn't fit?** The page tells you how many letters or choices do fit, and writes a fix request for your AI.
+- **Has this been done before?** For centuries. The old name is volvelle. Slide charts and pregnancy wheels are the same idea.
+
+## Licence
+
+[MIT](LICENSE). The wheels you make are yours.
