@@ -121,7 +121,7 @@ const travel = trip({ shelf: mine, say: toast, request, answer: async (t) => { i
 $("fix").onclick = () => travel.leave(chatter() ? request() : fixPrompt(problems, failed ?? current));
 let typing;
 async function readAnswer() {
-  if (!$("answer").value.trim()) { failed = null; trouble("", []); return; }
+  if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } if (travel.own($("answer").value)) return;
   if (await open($("answer").value)) { history.replaceState(null, "", location.pathname + location.search); travel.home(); $("answer").value = ""; keepIt(); reveal(); }
   else if (problems.length) $("trouble").scrollIntoView({ block: "nearest" });
 }
