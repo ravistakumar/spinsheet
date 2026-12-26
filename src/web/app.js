@@ -19,7 +19,7 @@ const say = (text) => { const { letters, wide } = setLine(text); return `<svg vi
 document.querySelectorAll(".logo").forEach((e) => { e.innerHTML = say("spinsheet"); });
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3200); }
 const items = (list) => list.map((p) => Object.assign(document.createElement("li"), { textContent: p }));
-const chatter = () => typeof failed === "string" && !failed.includes("{"); // ordinary chat text, not a recipe
+const chatter = () => typeof failed === "string" && !/\{\s*["\u201c\u201d]/.test(failed); // ordinary chat text, not a recipe
 function trouble(title, list, { fixable = true } = {}) { problems = list; $("fix").hidden = !fixable; $("fix").textContent = chatter() ? "Copy my request again" : "Copy a fix request for my AI"; $("trouble").hidden = !list.length; $("print").textContent = list.length && current ? `Print “${current.name}” instead` : "Print the two sheets"; $("trouble").querySelector("h3").textContent = title; $("trouble").querySelector("ul").replaceChildren(...items(list)); }
 
 // The wheel. "turn" is how far the lower disc has been turned, in degrees. It comes to rest only where a choice is at the arrow.

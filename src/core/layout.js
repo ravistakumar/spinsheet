@@ -132,7 +132,7 @@ function answering(recipe, quick, plan) {
   const attempt = (H, purse) => (cover * H * H > Math.PI * (R.front - EDGE) ** 2 ? null : arrange(cols, H, spin, title, top, purse, above));
   if (quick) return attempt(SMALL, 60000) ? { ok: true } : { problem: "windows" };
   let at, sizes, t;
-  if (plan) {
+  if (plan && title[plan.title.way] && plan.at.every((p, i) => cols[i]?.options[p.way])) { // an old plan may not suit new words, such as a question of one word
     sizes = plan.at.map((p) => p.size); at = plan.at.map((p, i) => place(cols[i], { ...cols[i].options[p.way], w: p.w, h: p.h }, p.size, p.x, p.y)); t = { ...plan.title, t: title[plan.title.way] }; t.r = rect(t.x, t.y, t.t.w * t.H, t.t.h * t.H);
   } else {
     // The largest letters win, unless slightly smaller ones make the windows much easier to follow.

@@ -33,3 +33,7 @@ test("a spin is fair, ends exactly at a choice, and only ever slows down", () =>
     let last = Infinity; for (let t = 0; t < s.time - 0.1; t += 0.1) { const d = way * (spinAt(s, t + 0.1) - spinAt(s, t)); assert.ok(d > 0 && d < last); last = d; }
   }
 });
+test("a one-word question works after a longer one", () => {
+  const answers = ["Ana", "Ben", "Cleo", "Dad"], first = tryWords({ question: "Who does the dishes tonight?", answers }); assert.equal(first.problem, "");
+  for (const question of ["Dinner?", "Who?", "Holiday"]) { const next = tryWords({ question, answers }, first.made.plan ?? first.made.layout?.plan ?? first.made); assert.equal(next.problem, ""); assert.equal(next.recipe.name, question); }
+});
