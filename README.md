@@ -16,7 +16,7 @@ Whose turn it is to do the dishes. What to cook when all you have is one carrot.
 
 1. [Open spinsheet](https://ravistakumar.github.io/spinsheet/).
 2. Press **Make your own**, type a question and 4 to 10 answers, and give the wheel a spin. No AI needed.
-3. Or say what the wheel should answer and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it. The answer looks like code. That is right: copy all of it, come back and press **Paste it**. Give the wheel a spin.
+3. Or say what the wheel should answer and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it. The answer looks like code. That is right: copy all of it, come back and press **Paste the answer**. Give the wheel a spin.
 4. Print the two sheets, cut out the discs and the striped windows, and pin them together.
 
 The whole app is one file, so you can also keep it: open [`spinsheet.html`](spinsheet.html) here on GitHub, press the download button, and open the saved file. It works offline.

@@ -8,7 +8,7 @@ import { tryWords, wordsOf, COLORS, ROOM, STARTERS } from "../core/ask.js";
 import { planSpin, spinAt, speedAt } from "../core/spin.js";
 import { paint, mini, big, party } from "./view.js";
 import { wake, mute, isMuted, click, rest, paper, roll, hush, tada } from "./sound.js";
-import { send, shelfOf, trip } from "./trip.js";
+import { send, shelfOf, chatTrip } from "./trip.js";
 import { EXAMPLES } from "./examples.js";
 
 const $ = (id) => document.getElementById(id), wheel = $("wheel"), online = location.protocol.startsWith("http"), quiet = matchMedia("(prefers-reduced-motion: reduce)");
@@ -117,12 +117,12 @@ async function open(input, { as = null, shared = false, plan = null } = {}) {
 const mode = () => document.querySelector("[name=mode]:checked").value, hints = { new: "Who feeds Biscuit, for a family of four who all say “not me”", change: "Make the reasons sillier and the cover green" };
 document.querySelectorAll("[name=mode]").forEach((r) => (r.onchange = () => { $("wish").placeholder = hints[mode()]; })); $("wish").placeholder = hints.new;
 const request = () => (mode() === "change" && current ? changePrompt($("wish").value, current) : chatPrompt($("wish").value));
-const travel = trip({ shelf: mine, say: toast, request, answer: async (t) => { if (making) cancel(); $("answer").value = t; await readAnswer(); if (problems.length) $("trouble").scrollIntoView({ block: "center" }); } });
+const travel = chatTrip({ shelf: mine, say: toast, request, answer: async (t) => { if (making) cancel(); $("answer").value = t; await readAnswer(); if (problems.length) $("trouble").scrollIntoView({ block: "center" }); } });
 $("fix").onclick = () => travel.leave(chatter() ? request() : fixPrompt(problems, failed ?? current));
 let typing;
 async function readAnswer() {
   if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } if (travel.own($("answer").value)) return;
-  if (await open($("answer").value)) { history.replaceState(null, "", location.pathname + location.search); travel.home(); $("answer").value = ""; keepIt(); reveal(); }
+  if (await open($("answer").value)) { history.replaceState(null, "", location.pathname + location.search); travel.home(!problems.length); $("answer").value = ""; keepIt(); reveal(); }
   else if (problems.length) $("trouble").scrollIntoView({ block: "nearest" });
 }
 $("answer").addEventListener("paste", () => setTimeout(readAnswer));
