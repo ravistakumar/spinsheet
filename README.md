@@ -4,7 +4,9 @@
 
 **[Open spinsheet](https://ravistakumar.github.io/spinsheet/)** on your phone or computer. Nothing to install, no account.
 
-![A paper wheel called Sorry I'm late. It spins, stops at Dinner, and an excuse appears in its two windows. Then the cover opens and shows the disc with all the excuses](docs/demo.gif)
+[![Someone types an idea into spinsheet, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and a paper wheel called What’s for dinner turns and shows an answer, and its cover opens. Then the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
+
+<sub>27 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/dinner.json).</sub>
 
 It is two paper discs on a pin. Turn the lower one until your choice is at the arrow, and the right answers appear in the windows. Your AI writes the answers. spinsheet decides where every word and window goes, and checks every position of the wheel before you print it.
 
@@ -13,7 +15,7 @@ Whose turn it is to do the dishes. What to cook when all you have is one carrot.
 ## Make one
 
 1. [Open spinsheet](https://ravistakumar.github.io/spinsheet/).
-2. Say what the wheel should answer and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
+2. Say what the wheel should answer and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
 3. Paste the answer back and give the wheel a spin.
 4. Print the two sheets, cut out the discs and the striped windows, and pin them together.
 
@@ -21,9 +23,22 @@ The whole app is one file, so you can also keep it: open [`spinsheet.html`](spin
 
 spinsheet itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
-![The spinsheet page: a large red paper wheel on the left, and three steps to make your own on the right](docs/page.png)
+![A paper wheel called Sorry I'm late. It spins, stops at Dinner, and an excuse appears in its two windows. Then the cover opens and shows the disc with all the excuses](docs/demo.gif)
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Your idea] --> B[Your AI writes<br/>a small recipe]
+    B --> C[spinsheet<br/>checks every position of the wheel]
+    C -->|good| D[Print, cut and pin it]
+    C -->|a problem| E[A message to paste<br/>back to your AI]
+    E --> B
+```
 
 ## Putting it together
+
+The wheel is checked by software. Nobody has cut and pinned a printed one yet, as far as we know.
 
 - Print at 100%, not "fit to page". A line on each sheet should be 5 cm long. A4 and Letter both work.
 - Use thick paper, or glue the sheets onto an empty cereal box.
@@ -58,6 +73,9 @@ It writes the page and a picture, and exits with 0 when the wheel works and 1 wh
 
 ## What a recipe looks like
 
+<details>
+<summary>See a complete example</summary>
+
 The AI only writes a small table. This is a complete wheel:
 
 ```json
@@ -76,6 +94,8 @@ The AI only writes a small table. This is a complete wheel:
 ```
 
 There is room for 4 to 24 choices and up to 5 windows, but not for all of that at once. An answer can be words, a number, a color or one of the drawings that come with spinsheet. Wheels with two rings, such as a secret code or a time zone wheel, work too. The full format is in the [guide the AI reads](skills/spinsheet/SKILL.md), and there are eight wheels to start from in [`examples`](examples).
+
+</details>
 
 ## Good to know
 
