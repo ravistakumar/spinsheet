@@ -164,7 +164,7 @@ function chips() {
 }
 function keepIt() { mine.keep(current); key = "mine0"; chips(); $("shelf").scrollLeft = $("shelf").scrollTop = 0; }
 $("wish").addEventListener("change", () => { $("forget").hidden = !mine.list().length && !mine.wish; });
-$("forget").onclick = () => { mine.clear(); $("wish").value = ""; travel.home(); if (key?.startsWith("mine")) key = null; chips(); toast("Forgotten. Nothing of yours is kept here now."); };
+$("forget").onclick = () => { mine.clear(); $("wish").value = ""; travel.home(); if (key?.startsWith("mine")) key = null; chips(); $("answer").value = ""; failed = null; trouble("", []); if (!(key in EXAMPLES)) document.querySelector("#shelf [data-key]").click(); /* yours leaves the screen too */ toast("Forgotten. Nothing of yours is kept here now."); };
 
 // ---- A wheel of your own words, typed right here. The wheel changes while you type. ----
 const form = $("make"), fields = () => [...$("words").querySelectorAll("input")]; let color = "red", art = null, soon, touched = false;
