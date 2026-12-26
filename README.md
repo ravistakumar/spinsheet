@@ -4,9 +4,9 @@
 
 **[Open spinsheet](https://ravistakumar.github.io/spinsheet/)** on your phone or computer. Nothing to install, no account.
 
-[![Someone types an idea into spinsheet, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and a paper wheel called What’s for dinner turns and shows an answer, and its cover opens. Then the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
+[![A paper wheel shows an excuse for being late. Someone types “Who walks the dog?”, picks purple and spins the wheel to get an answer. Then they ask their AI what to cook, copy its answer and paste it back, and a wheel called What’s for dinner spins and opens. At the end, the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
 
-<sub>27 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/dinner.json).</sub>
+<sub>37 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/dinner.json).</sub>
 
 It is two paper discs on a pin. Turn the lower one until your choice is at the arrow, and the right answers appear in the windows. Your AI writes the answers. spinsheet decides where every word and window goes, and checks every position of the wheel before you print it.
 
@@ -16,14 +16,13 @@ Whose turn it is to do the dishes. What to cook when all you have is one carrot.
 
 1. [Open spinsheet](https://ravistakumar.github.io/spinsheet/).
 2. Press **Make your own**, type a question and 4 to 10 answers, and give the wheel a spin. No AI needed.
-3. Or say what the wheel should answer and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it. The answer looks like code. That is right: copy all of it, come back and press **Paste the answer**. Give the wheel a spin.
-4. Print the two sheets, cut out the discs and the striped windows, and pin them together.
+3. Or say what the wheel should answer and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it.
+4. The answer looks like code. That is right: copy all of it, come back and press **Paste the answer**. Give the wheel a spin.
+5. Print the two sheets, cut out the discs and the striped windows, and pin them together.
 
 The whole app is one file, so you can also keep it: open [`spinsheet.html`](spinsheet.html) here on GitHub, press the download button, and open the saved file. It works offline.
 
 spinsheet itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into. Your wish and your last 12 wheels are kept in your own browser, and one button forgets them.
-
-![A paper wheel called Sorry I'm late. It spins, stops at Dinner, and an excuse appears in its two windows. Then the cover opens and shows the disc with all the excuses](docs/demo.gif)
 
 ## How it works
 
